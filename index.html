@@ -3,102 +3,1034 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Area of a Polygon — Ch. 14</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Area & Perimeter — Ch. 14 · Grade 8</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800;9..40,900&family=DM+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f4f2ec;--paper:#fff;--sand:#e8e4db;--ink:#1a1714;--rule:#ccc8be;
-  --display:'Archivo Black',Impact,sans-serif;--mono:'DM Mono',monospace;--body:'DM Sans',sans-serif;
+  --bg1:#fddcb5;--bg2:#dff2e0;
+  --card:#fff;--border:#1a1a2e;
+  --ink:#1a1a2e;--ink2:#4a4a5a;--ink3:#9090a0;
+  --teal:#4ecdc4;--orange:#ff6b35;--yellow:#ffd93d;--red:#e63946;--purple:#a78bfa;
+  --sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;
+  --active-acc:#4ecdc4;
 }
-html{background:var(--bg)}
-body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;padding:0}
-.masthead{border-bottom:3px solid var(--ink);padding:16px 24px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline}
-.m-tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.4;white-space:nowrap}
-.m-title{font-family:var(--display);font-size:clamp(22px,5.5vw,48px);line-height:.92;text-align:center;letter-spacing:.02em}
-.m-right{font-family:var(--mono);font-size:10px;opacity:.4;text-align:right;white-space:nowrap}
-@media(max-width:480px){.masthead{grid-template-columns:1fr}.m-tag,.m-right{display:none}}
-.controls-bar{padding:10px 24px;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.c-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.4}
-.c-group{display:flex;gap:6px;align-items:center}
-.side-btn{padding:5px 12px;border:1.5px solid var(--rule);background:transparent;font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);opacity:.6;cursor:pointer;transition:all .12s}
-.side-btn.active{background:var(--ink);color:#f4f2ec;border-color:var(--ink);opacity:1}
-.main-layout{display:grid;grid-template-columns:1fr 200px;border-bottom:1px solid var(--rule);min-height:360px}
-@media(max-width:600px){.main-layout{grid-template-columns:1fr}}
-.canvas-wrap{background:#1a1714;position:relative}
-canvas#cvs{display:block;width:100%;touch-action:none;cursor:grab}
-.canvas-hint{padding:6px 12px;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.25);text-align:center;background:#1a1714}
-.info-panel{border-left:1px solid var(--rule);padding:16px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
-.ip-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.4}
-.stat{background:var(--sand);padding:8px 10px;border-left:3px solid var(--rule)}
-.stat.blue{border-left-color:#1650a8}
-.stat.gold{border-left-color:#c08030}
-.stat.area{border-left-color:#1a6e42;background:#eef6f1}
-.stat-lbl{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-bottom:2px}
-.stat-val{font-family:var(--mono);font-size:16px;font-weight:600}
-.formula-bar{padding:14px 24px;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.f-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.35}
-.f-eq{font-family:var(--display);font-size:clamp(12px,3.5vw,20px);letter-spacing:.02em}
-.f-result{font-family:var(--mono);font-size:13px;font-weight:600;color:#1a6e42}
-.insight-row{padding:16px 24px;display:grid;grid-template-columns:3px 1fr;gap:14px}
-.ins-bar{background:var(--ink)}
-.ins-text{font-size:13px;line-height:1.75;color:var(--ink);opacity:.7}
-.ins-text strong{opacity:1}
+html{background:linear-gradient(135deg,var(--bg1) 0%,#fef6e8 50%,var(--bg2) 100%);min-height:100vh}
+body{font-family:var(--sans);color:var(--ink);padding:24px 16px;display:flex;flex-direction:column;align-items:center;min-height:100vh;gap:16px}
+
+/* PAGE HEADER */
+.page-header{width:100%;max-width:1040px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.page-pill{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);
+  border:2px solid var(--border);border-radius:30px;padding:4px 14px;
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.page-pill::before{content:'★';font-size:10px}
+.page-title-main{font-size:clamp(20px,3.5vw,32px);font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.page-title-main em{font-style:italic;color:var(--active-acc);transition:color .3s}
+
+/* SHAPE TAB NAV */
+.tab-nav{width:100%;max-width:1040px;display:flex;gap:6px;flex-wrap:wrap;
+  background:var(--card);border:2px solid var(--border);border-radius:18px;
+  padding:8px;overflow:hidden}
+.shape-tab{display:flex;align-items:center;gap:6px;padding:10px 16px;
+  border:2px solid transparent;border-radius:12px;
+  font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink3);
+  cursor:pointer;background:transparent;transition:all .15s;flex:1;
+  justify-content:center;white-space:nowrap}
+.shape-tab:hover{background:#f5f5f5;color:var(--ink)}
+.shape-tab.active{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.tab-icon{font-size:16px;line-height:1}
+.tab-name{font-size:12px;font-weight:800}
+
+/* MAIN CARD */
+.page-card{background:var(--card);border:2px solid var(--border);border-radius:24px;
+  width:100%;max-width:1040px;overflow:hidden}
+
+/* FORMULA BANNER */
+.formula-banner{display:flex;align-items:center;gap:12px;padding:14px 28px;
+  border-bottom:1px dashed #d0d0d8;background:#fff;
+  border-left:4px solid var(--active-acc);flex-wrap:wrap}
+.fb-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--ink3);flex-shrink:0}
+.fb-formula{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--ink);flex:1;min-width:0}
+.fb-live{font-family:var(--mono);font-size:16px;font-weight:700;margin-left:auto;
+  color:var(--active-acc);flex-shrink:0;transition:color .3s}
+
+/* PASS-THROUGH for existing widget CSS */
+/* masthead stripped — we use our own header */
+.masthead{display:none !important}
+/* formula-bar overridden by formula-banner */
+.formula-bar{display:none !important}
+
+/* LAYOUT — canvas left, panel right */
+.main-layout{display:grid;grid-template-columns:1fr 260px;border-top:1px dashed #d0d0d8}
+.canvas-wrap{background:#f4f8ff;overflow:hidden;border-right:1px dashed #d0d0d8;position:relative}
+.canvas-wrap canvas{display:block;width:100% !important}
+.canvas-hint{padding:6px 12px;font-size:11px;color:var(--ink3);text-align:center;
+  border-top:1px dashed #e0e0e0;background:#f8f8f8}
+.info-panel{padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.ip-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--ink3)}
+.stat{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px dashed #e8e8e8}
+.stat:last-of-type{border-bottom:none}
+.stat-lbl{font-size:11px;font-weight:700;color:var(--ink3)}
+.stat-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--ink)}
+#steps, [id$="-steps"]{font-family:var(--mono);font-size:11px;line-height:1.8;color:var(--ink3);margin-top:4px}
+.note-box{font-size:12px;line-height:1.6;color:var(--ink2);padding:8px 10px;
+  background:#fffbe6;border-radius:8px;border:1.5px solid #e0c830}
+
+/* MODE BAR (applications) */
+.mode-bar{display:flex;gap:8px;padding:10px 16px;border-bottom:1px dashed #d0d0d8;background:#fafafa;flex-wrap:wrap}
+[class$="-mode-btn"]{padding:7px 16px;border:2px solid #d0d0d8;border-radius:20px;
+  background:#fff;font-family:var(--sans);font-size:12px;font-weight:700;
+  color:var(--ink2);cursor:pointer;transition:all .12s}
+[class$="-mode-btn"].active{background:var(--active-acc);color:#fff;border-color:var(--active-acc)}
+[class$="-mode-btn"]:hover:not(.active){border-color:var(--active-acc);color:var(--active-acc)}
+
+/* SIDE BTNS (polygon) */
+.controls-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;
+  border-bottom:1px dashed #d0d0d8;background:#fafafa;flex-wrap:wrap}
+.c-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.c-group{display:flex;gap:6px;flex-wrap:wrap}
+[class$="-side-btn"]{padding:6px 14px;border:2px solid #d0d0d8;border-radius:20px;
+  background:#fff;font-family:var(--mono);font-size:13px;font-weight:700;
+  color:var(--ink2);cursor:pointer;transition:all .12s}
+[class$="-side-btn"].active{background:var(--active-acc);color:#fff;border-color:var(--active-acc)}
+[class$="-side-btn"]:hover:not(.active){border-color:var(--active-acc);color:var(--active-acc)}
+
+/* APPLICATIONS stats/hint/insight */
+[id$="-stats"]{font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--ink2)}
+[id$="-hint"]{font-size:12px;color:var(--ink3);font-style:italic;padding:6px 12px;
+  border-top:1px dashed #e0e0e0;background:#f8f8f8;text-align:center}
+
+/* INSIGHT */
+.insight-block{padding:16px 28px;background:#fffbe6;border-top:1px dashed #d0d0d8;
+  display:flex;gap:12px;align-items:flex-start}
+.ib-bar{width:4px;flex-shrink:0;border-radius:2px;min-height:40px;margin-top:2px}
+.ib-text{font-size:14px;color:var(--ink2);line-height:1.7}
+.ib-text strong{color:var(--ink);font-weight:700}
+.ib-text em{color:var(--active-acc)}
+
+/* FLOATING SHAPES */
+.shape{position:fixed;pointer-events:none;z-index:-1}
+.sh-circle{width:56px;height:56px;border-radius:50%;background:#ff6b6b;opacity:.55;top:80px;left:calc(50% - 560px)}
+.sh-tri{width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:38px solid #4ecdc4;opacity:.55;bottom:180px;right:calc(50% - 560px)}
+.sh-star{font-size:34px;opacity:.45;top:200px;right:calc(50% - 540px)}
+.sh-sq{width:36px;height:36px;border-radius:8px;background:#a78bfa;opacity:.45;bottom:90px;left:calc(50% - 540px);transform:rotate(15deg)}
+
+@media(max-width:780px){
+  body{padding:12px 8px;gap:10px}
+  .main-layout{grid-template-columns:1fr}
+  .canvas-wrap{border-right:none;border-bottom:1px dashed #d0d0d8}
+  .shape-tab .tab-name{display:none}
+  .formula-banner{padding:10px 16px;gap:8px}
+}
+
+/* TAB PANEL */
+.tab-panel{display:none}
+.tab-panel[style*="block"]{display:block}
+/* Active stat values use accent colour */
+.stat-val{color:var(--active-acc) !important}
+/* Better info panel spacing */
+.info-panel .stat+.stat{border-top:1px dashed #e8e8e8}
+
 </style>
 </head>
 <body>
 
-<div class="masthead">
-  <div class="m-tag">Ch. 14 · Area &amp; Perimeter</div>
-  <div class="m-title">Area of a Polygon</div>
-  <div class="m-right">Grade 8 · Ganita Prakash</div>
+<div class="shape sh-circle"></div>
+<div class="shape sh-tri"></div>
+<div class="shape sh-star">★</div>
+<div class="shape sh-sq"></div>
+
+<div class="page-header">
+  <div class="page-pill">Ch 14 · Area & Perimeter</div>
+  <div class="page-title-main">Area of <em>Shapes</em> — Grade 8</div>
 </div>
 
-<div class="formula-bar">
-  <span class="f-label">Formula</span>
-  <span class="f-eq">Area = ½ × Perimeter × Apothem</span>
-  <span class="f-result" id="f-live">= — sq. units</span>
+<!-- TAB NAV -->
+<div class="tab-nav">
+<button class="shape-tab active" data-tab="rect" style="--acc:#4ecdc4"><span class="tab-icon">□</span><span class="tab-name">Rectangle</span></button>
+<button class="shape-tab" data-tab="tri" style="--acc:#ff6b35"><span class="tab-icon">△</span><span class="tab-name">Triangle</span></button>
+<button class="shape-tab" data-tab="para" style="--acc:#a78bfa"><span class="tab-icon">▱</span><span class="tab-name">Parallelogram</span></button>
+<button class="shape-tab" data-tab="rhom" style="--acc:#2a9d8f"><span class="tab-icon">◇</span><span class="tab-name">Rhombus</span></button>
+<button class="shape-tab" data-tab="trap" style="--acc:#e63946"><span class="tab-icon">⏢</span><span class="tab-name">Trapezium</span></button>
+<button class="shape-tab" data-tab="poly" style="--acc:#d4920a"><span class="tab-icon">⬡</span><span class="tab-name">Polygon</span></button>
+</div>
+
+<!-- MAIN CARD -->
+<div class="page-card">
+  <div class="tab-panel" id="panel-rect" style="display:block" data-accent="#4ecdc4">
+    <div class="formula-banner" style="border-left-color:#4ecdc4">
+      <span class="fb-label">Formula</span>
+      <span class="fb-formula">l × w</span>
+      <span class="fb-live" id="rect-f-live">drag to compute →</span>
+    </div>
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <canvas id="rect-cvs"></canvas>
+    <div class="canvas-hint">drag corner handle to resize · unit squares shown inside</div>
+  </div>
+  <div class="info-panel">
+    <div class="ip-label">Measurements</div>
+    <div class="stat l"><div class="stat-lbl">Length (l)</div><div class="stat-val" id="rect-s-l">—</div></div>
+    <div class="stat w"><div class="stat-lbl">Width (w)</div><div class="stat-val" id="rect-s-w">—</div></div>
+    <div class="stat area"><div class="stat-lbl">Area = l × w</div><div class="stat-val" id="rect-s-area">—</div></div>
+    <div class="stat perim"><div class="stat-lbl">Perimeter = 2(l+w)</div><div class="stat-val" id="rect-s-perim">—</div></div>
+    <div class="ip-label" style="margin-top:4px">Steps</div>
+    <div id="rect-steps" style="font-family:var(--mono);font-size:11px;line-height:1.8;opacity:.6"></div>
+  </div>
+</div>
+    <div class="insight-block">
+      <div class="ib-bar" style="background:#4ecdc4"></div>
+      <p class="ib-text">The rectangle is the <strong>foundation shape</strong> — every other area formula is derived from or compared to it. The unit squares inside show why multiplying length × width counts exactly how many 1×1 squares fit.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-tri" style="display:none" data-accent="#ff6b35">
+    <div class="formula-banner" style="border-left-color:#ff6b35">
+      <span class="fb-label">Formula</span>
+      <span class="fb-formula">½ × base × height</span>
+      <span class="fb-live" id="tri-f-live">drag to compute →</span>
+    </div>
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <canvas id="tri-cvs"></canvas>
+    <div class="canvas-hint">drag apex freely · drag base-right to resize · dashed line = same area</div>
+  </div>
+  <div class="info-panel">
+    <div class="ip-label">Measurements</div>
+    <div class="stat blue">
+      <div class="stat-lbl">Base</div>
+      <div class="stat-val" id="tri-s-base">— u</div>
+    </div>
+    <div class="stat gold">
+      <div class="stat-lbl">Height (perpendicular)</div>
+      <div class="stat-val" id="tri-s-h">— u</div>
+    </div>
+    <div class="stat green">
+      <div class="stat-lbl">Area = ½bh</div>
+      <div class="stat-val" id="tri-s-area">— u²</div>
+    </div>
+    <div class="ip-label" style="margin-top:4px">Steps</div>
+    <div id="tri-steps" style="font-family:var(--mono);font-size:11px;line-height:1.8;opacity:.6"></div>
+  </div>
+</div>
+    <div class="insight-block">
+      <div class="ib-bar" style="background:#ff6b35"></div>
+      <p class="ib-text">The dashed line is the <strong>same-area line</strong> — any triangle with the same base and apex anywhere on that line has the same area. Height is the <strong>perpendicular distance</strong> from base to apex, not the slant.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-para" style="display:none" data-accent="#a78bfa">
+    <div class="formula-banner" style="border-left-color:#a78bfa">
+      <span class="fb-label">Formula</span>
+      <span class="fb-formula">base × height</span>
+      <span class="fb-live" id="para-f-live">drag to compute →</span>
+    </div>
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <canvas id="para-cvs"></canvas>
+    <div class="canvas-hint">→ base handle · ↕ height handle · ↔ shear handle — watch area stay same when shearing</div>
+  </div>
+  <div class="info-panel">
+    <div class="ip-label">Measurements</div>
+    <div class="stat blue"><div class="stat-lbl">Base</div><div class="stat-val" id="para-s-base">—</div></div>
+    <div class="stat gold"><div class="stat-lbl">Height (perpendicular)</div><div class="stat-val" id="para-s-h">—</div></div>
+    <div class="stat area"><div class="stat-lbl">Area = base × height</div><div class="stat-val" id="para-s-area">—</div></div>
+    <div class="ip-label" style="margin-top:4px">Steps</div>
+    <div id="para-steps" style="font-family:var(--mono);font-size:11px;line-height:1.8;opacity:.6"></div>
+  </div>
+</div>
+    <div class="insight-block">
+      <div class="ib-bar" style="background:#a78bfa"></div>
+      <p class="ib-text"><strong>Shearing doesn't change area.</strong> Cut the triangle off one side and shift it — the shape becomes a rectangle with the same base and height. So Area = base × height, <em>not</em> base × slant side.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-rhom" style="display:none" data-accent="#2a9d8f">
+    <div class="formula-banner" style="border-left-color:#2a9d8f">
+      <span class="fb-label">Formula</span>
+      <span class="fb-formula">½ × d₁ × d₂</span>
+      <span class="fb-live" id="rhom-f-live">drag to compute →</span>
+    </div>
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <canvas id="rhom-cvs"></canvas>
+    <div class="canvas-hint">drag the coloured handles to resize</div>
+  </div>
+  <div class="info-panel">
+    <div class="ip-label">Measurements</div>
+    <div class="stat-block">
+      <div class="stat accent1">
+        <div class="stat-lbl">Diagonal d₁</div>
+        <div class="stat-val" id="rhom-s-d1">— u</div>
+      </div>
+      <div class="stat accent2">
+        <div class="stat-lbl">Diagonal d₂</div>
+        <div class="stat-val" id="rhom-s-d2">— u</div>
+      </div>
+      <div class="stat green">
+        <div class="stat-lbl">Area = ½d₁d₂</div>
+        <div class="stat-val" id="rhom-s-area">— u²</div>
+      </div>
+    </div>
+    <div class="ip-label" style="margin-top:4px">Step by step</div>
+    <div id="rhom-steps" style="font-family:var(--mono);font-size:11px;line-height:1.8;opacity:.6"></div>
+  </div>
+</div>
+    <div class="insight-block">
+      <div class="ib-bar" style="background:#2a9d8f"></div>
+      <p class="ib-text">The diagonals of a rhombus are <strong>perpendicular bisectors</strong> of each other. They divide the rhombus into 4 right-angled triangles that together fill exactly half the d₁ × d₂ rectangle — hence ½ × d₁ × d₂.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-trap" style="display:none" data-accent="#e63946">
+    <div class="formula-banner" style="border-left-color:#e63946">
+      <span class="fb-label">Formula</span>
+      <span class="fb-formula">½ × (a+b) × h</span>
+      <span class="fb-live" id="trap-f-live">drag to compute →</span>
+    </div>
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <canvas id="trap-cvs"></canvas>
+    <div class="canvas-hint">drag red handle = bottom (a) · blue = top (b) · gold = height</div>
+  </div>
+  <div class="info-panel">
+    <div class="ip-label">Measurements</div>
+    <div class="stat a"><div class="stat-lbl">Parallel side a (bottom)</div><div class="stat-val" id="trap-s-a">—</div></div>
+    <div class="stat b"><div class="stat-lbl">Parallel side b (top)</div><div class="stat-val" id="trap-s-b">—</div></div>
+    <div class="stat h"><div class="stat-lbl">Height</div><div class="stat-val" id="trap-s-h">—</div></div>
+    <div class="stat area"><div class="stat-lbl">Area = ½(a+b)h</div><div class="stat-val" id="trap-s-area">—</div></div>
+    <div class="ip-label" style="margin-top:4px">Steps</div>
+    <div id="trap-steps" style="font-family:var(--mono);font-size:10.5px;line-height:1.8;opacity:.6"></div>
+  </div>
+</div>
+    <div class="insight-block">
+      <div class="ib-bar" style="background:#e63946"></div>
+      <p class="ib-text">Two identical trapeziums fit together to form a <strong>parallelogram</strong> with base (a+b) and height h. That parallelogram has area (a+b)×h — so one trapezium is half, giving <strong>½ × (a+b) × h</strong>.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-poly" style="display:none" data-accent="#d4920a">
+    <div class="formula-banner" style="border-left-color:#d4920a">
+      <span class="fb-label">Formula</span>
+      <span class="fb-formula">½ × P × apothem</span>
+      <span class="fb-live" id="poly-f-live">drag to compute →</span>
+    </div>
 </div>
 
 <div class="controls-bar">
   <span class="c-label">Sides</span>
-  <div class="c-group" id="side-btns">
-    <button class="side-btn" data-n="3">3</button>
-    <button class="side-btn" data-n="4">4</button>
-    <button class="side-btn" data-n="5">5</button>
-    <button class="side-btn active" data-n="6">6</button>
-    <button class="side-btn" data-n="7">7</button>
-    <button class="side-btn" data-n="8">8</button>
+  <div class="c-group" id="poly-side-btns">
+    <button class="poly-side-btn" data-n="3">3</button>
+    <button class="poly-side-btn" data-n="4">4</button>
+    <button class="poly-side-btn" data-n="5">5</button>
+    <button class="poly-side-btn active" data-n="6">6</button>
+    <button class="poly-side-btn" data-n="7">7</button>
+    <button class="poly-side-btn" data-n="8">8</button>
   </div>
-</div>
-
 <div class="main-layout">
   <div class="canvas-wrap">
-    <canvas id="cvs"></canvas>
+    <canvas id="poly-cvs"></canvas>
     <div class="canvas-hint">drag any vertex to resize · triangles from centre shown</div>
   </div>
   <div class="info-panel">
     <div class="ip-label">Measurements</div>
-    <div class="stat blue"><div class="stat-lbl">No. of sides (n)</div><div class="stat-val" id="s-n">6</div></div>
-    <div class="stat blue"><div class="stat-lbl">Side length</div><div class="stat-val" id="s-side">—</div></div>
-    <div class="stat gold"><div class="stat-lbl">Apothem (a)</div><div class="stat-val" id="s-ap">—</div></div>
-    <div class="stat area"><div class="stat-lbl">Area = ½·P·a</div><div class="stat-val" id="s-area">—</div></div>
+    <div class="stat blue"><div class="stat-lbl">No. of sides (n)</div><div class="stat-val" id="poly-s-n">6</div></div>
+    <div class="stat blue"><div class="stat-lbl">Side length</div><div class="stat-val" id="poly-s-side">—</div></div>
+    <div class="stat gold"><div class="stat-lbl">Apothem (a)</div><div class="stat-val" id="poly-s-ap">—</div></div>
+    <div class="stat area"><div class="stat-lbl">Area = ½·P·a</div><div class="stat-val" id="poly-s-area">—</div></div>
     <div class="ip-label" style="margin-top:4px">Steps</div>
-    <div id="steps" style="font-family:var(--mono);font-size:10.5px;line-height:1.8;opacity:.6"></div>
+    <div id="poly-steps" style="font-family:var(--mono);font-size:10.5px;line-height:1.8;opacity:.6"></div>
   </div>
 </div>
-
-<div class="insight-row">
-  <div class="ins-bar"></div>
-  <p class="ins-text">Any regular polygon divides into <strong>n identical triangles</strong> from the centre. Each triangle has base = side length and height = apothem (perpendicular from centre to a side). Total area = n × ½ × side × apothem = <strong>½ × Perimeter × Apothem</strong>. As n → ∞ it approaches a circle.</p>
-</div>
+    <div class="insight-block">
+      <div class="ib-bar" style="background:#d4920a"></div>
+      <p class="ib-text">Any regular polygon divides into <strong>n identical triangles</strong> from the centre. Each has base = side and height = apothem. Total = n × ½ × side × apothem = <strong>½ × Perimeter × Apothem</strong>.</p>
+    </div>
+  </div>
+  
 
 <script>
+// ══ RECT ══
+(function() {
 const PR = Math.min(window.devicePixelRatio || 1, 2);
 const GS = 20;
-const cvs = document.getElementById('cvs');
+let cvs;
+let W, H, lPx, wPx, ox, oy;
+
+function rect_init() {
+  cvs = document.getElementById('rect-cvs');
+  if (!cvs._attached) {
+    cvs._attached = true;
+    cvs.addEventListener('mousedown', e => { const p = rect_getXY(e); drag = rect_hitTest(p.x, p.y); })
+    cvs.addEventListener('touchstart', e => { e.preventDefault(); const p = rect_getXY(e); drag = rect_hitTest(p.x, p.y); }, { passive: false })
+  }
+  W = cvs.parentElement.clientWidth;
+  H = Math.min(420, Math.round(W * 0.7));
+  cvs.width = W * PR; cvs.height = H * PR;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  ox = W * 0.12; oy = H * 0.14;
+  lPx = Math.round(W * 0.56 / GS) * GS;
+  wPx = Math.round(H * 0.55 / GS) * GS;
+  rect_draw();
+}
+
+function rect_snap(v, g) { return Math.round(v / g) * g; }
+function rect_fmt(v) { return parseFloat(v.toFixed(1)); }
+
+function rect_drawGrid(ctx) {
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.5;
+  for (let x = 0; x < W; x += GS) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += GS * 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+
+function rect_handle(ctx, x, y, col) {
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = col + '33'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function rect_draw() {
+  const ctx = cvs.getContext('2d');
+  ctx.resetTransform(); ctx.scale(PR, PR);
+  ctx.fillStyle = '#1a1714'; ctx.fillRect(0, 0, W, H);
+  rect_drawGrid(ctx);
+
+  // Unit squares inside
+  const cols = Math.round(lPx / GS);
+  const rows = Math.round(wPx / GS);
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) {
+      const x = ox + c * GS, y = oy + r * GS;
+      const tone = (c + r) % 2 === 0 ? 'rgba(22,80,168,0.14)' : 'rgba(22,80,168,0.08)';
+      ctx.fillStyle = tone; ctx.fillRect(x, y, GS, GS);
+      ctx.strokeStyle = 'rgba(110,163,232,0.2)'; ctx.lineWidth = 0.5; ctx.strokeRect(x, y, GS, GS);
+    }
+  }
+
+  // Rectangle border
+  ctx.strokeStyle = '#6ea3e8'; ctx.lineWidth = 2.5;
+  ctx.strokeRect(ox, oy, lPx, wPx);
+
+  // Right angle markers at all corners
+  const s = 9;
+  [
+    [ox, oy, 1, 1], [ox + lPx, oy, -1, 1],
+    [ox, oy + wPx, 1, -1], [ox + lPx, oy + wPx, -1, -1]
+  ].forEach(([x, y, dx, dy]) => {
+    ctx.strokeStyle = 'rgba(110,163,232,0.5)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x + dx * s, y); ctx.lineTo(x + dx * s, y + dy * s); ctx.lineTo(x, y + dy * s); ctx.stroke();
+  });
+
+  // Labels
+  const lVal = rect_fmt(lPx / GS), wVal = rect_fmt(wPx / GS);
+  const area = rect_fmt(lVal * wVal), perim = rect_fmt(2 * (lVal + wVal));
+
+  ctx.font = `600 ${Math.max(10, GS * 0.6)}px 'DM Mono',monospace`;
+  ctx.fillStyle = '#6ea3e8'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('l = ' + lVal + ' u', ox + lPx / 2, oy - 8);
+  ctx.save(); ctx.translate(ox - 10, oy + wPx / 2);
+  ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'bottom';
+  ctx.fillStyle = '#dca03c'; ctx.fillText('w = ' + wVal + ' u', 0, 0); ctx.restore();
+
+  // Count text
+  ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `500 ${Math.max(9, GS * 0.5)}px 'DM Mono',monospace`;
+  ctx.fillText(cols + '×' + rows + ' = ' + (cols * rows), ox + lPx / 2, oy + wPx / 2);
+
+  rect_handle(ctx, ox + lPx, oy + wPx, '#1650a8');
+  rect_handle(ctx, ox + lPx, oy, '#c08030');
+
+  document.getElementById('rect-s-l').textContent = lVal + ' u';
+  document.getElementById('rect-s-w').textContent = wVal + ' u';
+  document.getElementById('rect-s-area').textContent = area + ' u²';
+  document.getElementById('rect-s-perim').textContent = perim + ' u';
+  document.getElementById('rect-f-live').textContent = '= ' + lVal + ' × ' + wVal + ' = ' + area + ' sq. units';
+  document.getElementById('rect-steps').innerHTML =
+    'l × w<br>= ' + lVal + ' × ' + wVal + '<br>= <strong>' + area + ' sq. units</strong>' +
+    '<br><br>P = 2(l+w)<br>= 2×(' + lVal + '+' + wVal + ')<br>= <strong>' + perim + ' u</strong>';
+}
+
+let drag = null;
+function rect_getXY(e) {
+  const r = cvs.getBoundingClientRect(); const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+function rect_hitTest(x, y) {
+  if (Math.hypot(x - (ox + lPx), y - (oy + wPx)) < 18) return 'both';
+  if (Math.hypot(x - (ox + lPx), y - oy) < 18) return 'l';
+  return null;
+}
+;
+;
+function rect_move(e) {
+  if (!drag) return; e.preventDefault();
+  const p = rect_getXY(e);
+  if (drag === 'both') { lPx = Math.max(GS * 2, Math.min(rect_snap(p.x - ox, GS), W - ox - 20)); wPx = Math.max(GS, Math.min(rect_snap(p.y - oy, GS), H - oy - 30)); }
+  if (drag === 'l') lPx = Math.max(GS * 2, Math.min(rect_snap(p.x - ox, GS), W - ox - 20));
+  rect_draw();
+}
+window.addEventListener('mousemove', rect_move);
+window.addEventListener('touchmove', rect_move, { passive: false });
+window.addEventListener('mouseup', () => drag = null);
+window.addEventListener('touchend', () => drag = null);
+
+window.rect_init = rect_init;
+})();
+
+// ══ TRI ══
+(function() {
+const PR = Math.min(window.devicePixelRatio || 1, 2);
+const GS = 20;
+let cvs;
+let W, H, bx, by, ex, ey, ax, ay;
+
+function tri_init() {
+  cvs = document.getElementById('tri-cvs');
+  if (!cvs._attached) {
+    cvs._attached = true;
+    cvs.addEventListener('mousedown', e => { const p = tri_getXY(e); drag = tri_hitTest(p.x, p.y); })
+    cvs.addEventListener('touchstart', e => { e.preventDefault(); const p = tri_getXY(e); drag = tri_hitTest(p.x, p.y); }, { passive: false })
+  }
+  W = cvs.parentElement.clientWidth;
+  H = Math.min(420, Math.round(W * 0.7));
+  cvs.width = W * PR; cvs.height = H * PR;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  bx = W * 0.14; by = H * 0.82;
+  ex = W * 0.76; ey = by;
+  ax = W * 0.44; ay = H * 0.22;
+  tri_draw();
+}
+
+function tri_snap(v, g) { return Math.round(v / g) * g; }
+function tri_fmt(v) { return parseFloat(v.toFixed(1)); }
+
+function tri_drawGrid(ctx) {
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < W; x += GS) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += GS * 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+
+function tri_handle(ctx, x, y, col) {
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = col + '33'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function tri_draw() {
+  const ctx = cvs.getContext('2d');
+  ctx.resetTransform(); ctx.scale(PR, PR);
+  ctx.fillStyle = '#1a1714'; ctx.fillRect(0, 0, W, H);
+  tri_drawGrid(ctx);
+
+  // Same-area dashed line across full width
+  ctx.save();
+  ctx.strokeStyle = 'rgba(100,200,120,0.35)'; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.moveTo(20, ay); ctx.lineTo(W - 20, ay); ctx.stroke();
+  ctx.setLineDash([]); ctx.restore();
+  ctx.font = `500 9px 'DM Mono',monospace`; ctx.fillStyle = 'rgba(100,200,120,0.5)';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText('same-area line', W - 24, ay - 3);
+
+  // Height line (dashed)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(220,160,60,0.7)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
+  ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, by); ctx.stroke();
+  ctx.setLineDash([]); ctx.restore();
+
+  // Right angle at base of height
+  const s = 8;
+  ctx.strokeStyle = 'rgba(220,160,60,0.6)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(ax + s, by); ctx.lineTo(ax + s, by - s); ctx.lineTo(ax, by - s); ctx.stroke();
+
+  // Triangle fill
+  ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(ex, ey); ctx.lineTo(ax, ay); ctx.closePath();
+  ctx.fillStyle = 'rgba(22,80,168,0.2)'; ctx.fill();
+  ctx.strokeStyle = '#6ea3e8'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  // Labels
+  const base = tri_fmt((ex - bx) / GS);
+  const ht = tri_fmt((by - ay) / GS);
+  const area = tri_fmt(base * ht / 2);
+
+  ctx.font = `600 ${Math.max(10, GS * 0.6)}px 'DM Mono',monospace`;
+  ctx.fillStyle = '#6ea3e8'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('base = ' + base + ' u', (bx + ex) / 2, by + 8);
+  ctx.fillStyle = '#dca03c'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('h = ' + ht + ' u', ax + 12, (ay + by) / 2);
+
+  // Handles
+  tri_handle(ctx, ex, ey, '#1650a8');
+  tri_handle(ctx, ax, ay, '#c08030');
+
+  document.getElementById('tri-s-base').textContent = base + ' u';
+  document.getElementById('tri-s-h').textContent = ht + ' u';
+  document.getElementById('tri-s-area').textContent = area + ' u²';
+  document.getElementById('tri-f-live').textContent = '= ½ × ' + base + ' × ' + ht + ' = ' + area + ' sq. units';
+  document.getElementById('tri-steps').innerHTML = '½ × base × height<br>= ½ × ' + base + ' × ' + ht + '<br>= <strong>' + area + ' sq. units</strong>';
+}
+
+let drag = null;
+function tri_getXY(e) {
+  const r = cvs.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+function tri_hitTest(x, y) {
+  if (Math.hypot(x - ex, y - ey) < 18) return 'base';
+  if (Math.hypot(x - ax, y - ay) < 18) return 'apex';
+  return null;
+}
+;
+;
+function tri_move(e) {
+  if (!drag) return; e.preventDefault();
+  const p = tri_getXY(e);
+  if (drag === 'base') { ex = Math.max(bx + GS * 2, Math.min(tri_snap(p.x, GS), W - 20)); ey = by; }
+  if (drag === 'apex') { ax = Math.max(20, Math.min(tri_snap(p.x, GS), W - 20)); ay = Math.max(20, Math.min(tri_snap(p.y, GS), by - GS)); }
+  tri_draw();
+}
+window.addEventListener('mousemove', tri_move);
+window.addEventListener('touchmove', tri_move, { passive: false });
+window.addEventListener('mouseup', () => drag = null);
+window.addEventListener('touchend', () => drag = null);
+
+window.tri_init = tri_init;
+})();
+
+// ══ PARA ══
+(function() {
+const PR = Math.min(window.devicePixelRatio || 1, 2);
+const GS = 20;
+let cvs;
+let W, H, basePx, htPx, shear, ox, oy;
+
+function para_init() {
+  cvs = document.getElementById('para-cvs');
+  if (!cvs._attached) {
+    cvs._attached = true;
+    cvs.addEventListener('mousedown', e => { const p = para_getXY(e); drag = para_hitTest(p.x, p.y); })
+    cvs.addEventListener('touchstart', e => { e.preventDefault(); const p = para_getXY(e); drag = para_hitTest(p.x, p.y); }, { passive: false })
+  }
+  W = cvs.parentElement.clientWidth;
+  H = Math.min(420, Math.round(W * 0.7));
+  cvs.width = W * PR; cvs.height = H * PR;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  ox = W * 0.14; oy = H * 0.82;
+  basePx = Math.round(W * 0.5 / GS) * GS;
+  htPx = Math.round(H * 0.42 / GS) * GS;
+  shear = Math.round(W * 0.1 / GS) * GS;
+  para_draw();
+}
+
+function para_snap(v, g) { return Math.round(v / g) * g; }
+function para_fmt(v) { return parseFloat(v.toFixed(1)); }
+
+function para_drawGrid(ctx) {
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.5;
+  for (let x = 0; x < W; x += GS) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += GS * 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+
+function para_handle(ctx, x, y, col) {
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = col + '33'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function para_draw() {
+  const ctx = cvs.getContext('2d');
+  ctx.resetTransform(); ctx.scale(PR, PR);
+  ctx.fillStyle = '#1a1714'; ctx.fillRect(0, 0, W, H);
+  para_drawGrid(ctx);
+
+  const BL = { x: ox, y: oy };
+  const BR = { x: ox + basePx, y: oy };
+  const TL = { x: ox + shear, y: oy - htPx };
+  const TR = { x: ox + shear + basePx, y: oy - htPx };
+  const hx = ox + shear + basePx / 2;
+
+  // Equivalent rect (dashed)
+  const rx = Math.min(BL.x, TL.x);
+  ctx.save(); ctx.strokeStyle = 'rgba(100,200,120,0.3)'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+  ctx.strokeRect(rx, TL.y, basePx, htPx); ctx.setLineDash([]); ctx.restore();
+
+  // Cut triangle
+  if (shear > 0) {
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(BL.x, BL.y); ctx.lineTo(TL.x, TL.y); ctx.lineTo(BL.x, TL.y); ctx.closePath();
+    ctx.fillStyle = 'rgba(100,200,120,0.12)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(100,200,120,0.4)'; ctx.lineWidth = 1; ctx.setLineDash([3, 2]); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+  } else if (shear < 0) {
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(BR.x, BR.y); ctx.lineTo(TR.x, TR.y); ctx.lineTo(BR.x, TR.y); ctx.closePath();
+    ctx.fillStyle = 'rgba(100,200,120,0.12)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(100,200,120,0.4)'; ctx.lineWidth = 1; ctx.setLineDash([3, 2]); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+  }
+
+  // Parallelogram fill
+  ctx.beginPath(); ctx.moveTo(BL.x, BL.y); ctx.lineTo(BR.x, BR.y); ctx.lineTo(TR.x, TR.y); ctx.lineTo(TL.x, TL.y); ctx.closePath();
+  ctx.fillStyle = 'rgba(22,110,66,0.2)'; ctx.fill();
+  ctx.strokeStyle = '#3ab870'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  // Height line
+  ctx.save(); ctx.strokeStyle = 'rgba(220,160,60,0.75)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
+  ctx.beginPath(); ctx.moveTo(hx, oy); ctx.lineTo(hx, oy - htPx); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+
+  // Right angle
+  const s = 8;
+  ctx.strokeStyle = 'rgba(220,160,60,0.6)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(hx + s, oy); ctx.lineTo(hx + s, oy - s); ctx.lineTo(hx, oy - s); ctx.stroke();
+
+  // Labels
+  const base = para_fmt(basePx / GS), ht = para_fmt(htPx / GS), area = para_fmt(base * ht);
+  ctx.font = `600 ${Math.max(10, GS * 0.6)}px 'DM Mono',monospace`;
+  ctx.fillStyle = '#3ab870'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('base = ' + base + ' u', (BL.x + BR.x) / 2, oy + 8);
+  ctx.fillStyle = '#dca03c'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('h = ' + ht + ' u', hx + 12, (oy + oy - htPx) / 2);
+
+  para_handle(ctx, BR.x, BR.y, '#1650a8');
+  para_handle(ctx, TL.x, TL.y, '#8b4ac0');
+  para_handle(ctx, hx, TL.y, '#c08030');
+
+  document.getElementById('para-s-base').textContent = base + ' u';
+  document.getElementById('para-s-h').textContent = ht + ' u';
+  document.getElementById('para-s-area').textContent = area + ' u²';
+  document.getElementById('para-f-live').textContent = '= ' + base + ' × ' + ht + ' = ' + area + ' sq. units';
+  document.getElementById('para-steps').innerHTML = 'base × height<br>= ' + base + ' × ' + ht + '<br>= <strong>' + area + ' sq. units</strong>';
+}
+
+let drag = null;
+function para_getXY(e) {
+  const r = cvs.getBoundingClientRect(); const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+function para_hitTest(x, y) {
+  const hx = ox + shear + basePx / 2;
+  const BR = { x: ox + basePx, y: oy };
+  const TL = { x: ox + shear, y: oy - htPx };
+  if (Math.hypot(x - BR.x, y - BR.y) < 18) return 'base';
+  if (Math.hypot(x - hx, y - (oy - htPx)) < 18) return 'ht';
+  if (Math.hypot(x - TL.x, y - TL.y) < 18) return 'shear';
+  return null;
+}
+;
+;
+function para_move(e) {
+  if (!drag) return; e.preventDefault();
+  const p = para_getXY(e);
+  if (drag === 'base') basePx = Math.max(GS * 3, Math.min(para_snap(p.x - ox, GS), W - ox - 20 - Math.abs(shear)));
+  if (drag === 'ht') htPx = Math.max(GS, Math.min(para_snap(oy - p.y, GS), oy - 20));
+  if (drag === 'shear') shear = Math.max(-basePx * 0.55, Math.min(para_snap(p.x - ox, GS), basePx * 0.55));
+  para_draw();
+}
+window.addEventListener('mousemove', para_move);
+window.addEventListener('touchmove', para_move, { passive: false });
+window.addEventListener('mouseup', () => drag = null);
+window.addEventListener('touchend', () => drag = null);
+
+window.para_init = para_init;
+})();
+
+// ══ RHOM ══
+(function() {
+const PR = Math.min(window.devicePixelRatio || 1, 2);
+const GS = 20;
+let cvs;
+let W, H, cx, cy, d1h, d2h;
+
+function rhom_init() {
+  cvs = document.getElementById('rhom-cvs');
+  if (!cvs._attached) {
+    cvs._attached = true;
+    cvs.addEventListener('mousedown', e => { const p = rhom_getXY(e); drag = rhom_hitTest(p.x, p.y); })
+    cvs.addEventListener('touchstart', e => { e.preventDefault(); const p = rhom_getXY(e); drag = rhom_hitTest(p.x, p.y); }, { passive: false })
+  }
+  W = cvs.parentElement.clientWidth;
+  H = Math.min(420, Math.round(W * 0.7));
+  cvs.width = W * PR; cvs.height = H * PR;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  cx = W * 0.5; cy = H * 0.5;
+  d1h = Math.min(W * 0.28, 130);
+  d2h = Math.min(H * 0.32, 100);
+  rhom_draw();
+}
+
+function rhom_snap(v, g) { return Math.round(v / g) * g; }
+function rhom_fmt(v) { return parseFloat(v.toFixed(1)); }
+
+function rhom_drawGrid(ctx) {
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < W; x += GS) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += GS) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += GS * 5) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += GS * 5) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+}
+
+function rhom_handle(ctx, x, y, col) {
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2);
+  ctx.fillStyle = col + '33'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+  ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function rhom_draw() {
+  const ctx = cvs.getContext('2d');
+  ctx.resetTransform(); ctx.scale(PR, PR);
+  ctx.fillStyle = '#1a1714'; ctx.fillRect(0, 0, W, H);
+  rhom_drawGrid(ctx);
+
+  const pts = [
+    [cx, cy - d2h], [cx + d1h, cy],
+    [cx, cy + d2h], [cx - d1h, cy]
+  ];
+
+  // Bounding rect (dashed)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+  ctx.strokeRect(cx - d1h, cy - d2h, d1h * 2, d2h * 2);
+  ctx.setLineDash([]); ctx.restore();
+
+  // Fill triangles with distinct tones
+  const tones = ['rgba(22,80,168,0.25)', 'rgba(192,128,48,0.22)', 'rgba(22,80,168,0.18)', 'rgba(192,128,48,0.16)'];
+  pts.forEach((p, i) => {
+    const n = pts[(i + 1) % 4];
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p[0], p[1]); ctx.lineTo(n[0], n[1]); ctx.closePath();
+    ctx.fillStyle = tones[i]; ctx.fill();
+  });
+
+  // Rhombus outline
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  pts.slice(1).forEach(p => ctx.lineTo(...p));
+  ctx.closePath();
+  ctx.strokeStyle = '#6ea3e8'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Diagonals
+  ctx.save();
+  ctx.strokeStyle = 'rgba(110,163,232,0.5)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(cx - d1h, cy); ctx.lineTo(cx + d1h, cy); ctx.stroke();
+  ctx.strokeStyle = 'rgba(220,160,60,0.6)';
+  ctx.beginPath(); ctx.moveTo(cx, cy - d2h); ctx.lineTo(cx, cy + d2h); ctx.stroke();
+  ctx.setLineDash([]); ctx.restore();
+
+  // Right angle at center
+  const s = 8;
+  ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx + s, cy); ctx.lineTo(cx + s, cy - s); ctx.lineTo(cx, cy - s); ctx.stroke();
+
+  // Labels
+  ctx.font = `600 ${Math.max(10, GS * 0.6)}px 'DM Mono', monospace`;
+  ctx.fillStyle = '#6ea3e8'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('d₁ = ' + rhom_fmt(d1h * 2 / GS) + ' u', cx, cy + d2h + 22);
+  ctx.fillStyle = '#dca03c'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('d₂ = ' + rhom_fmt(d2h * 2 / GS) + ' u', cx + d1h + 12, cy);
+
+  // Handles
+  rhom_handle(ctx, cx + d1h, cy, '#1650a8');
+  rhom_handle(ctx, cx - d1h, cy, '#1650a8');
+  rhom_handle(ctx, cx, cy - d2h, '#c08030');
+  rhom_handle(ctx, cx, cy + d2h, '#c08030');
+
+  // Update panel
+  const d1 = rhom_fmt(d1h * 2 / GS), d2 = rhom_fmt(d2h * 2 / GS);
+  const area = rhom_fmt(d1 * d2 / 2);
+  document.getElementById('rhom-s-d1').textContent = d1 + ' u';
+  document.getElementById('rhom-s-d2').textContent = d2 + ' u';
+  document.getElementById('rhom-s-area').textContent = area + ' u²';
+  document.getElementById('rhom-f-live').textContent = '= ½ × ' + d1 + ' × ' + d2 + ' = ' + area + ' sq. units';
+  document.getElementById('rhom-steps').innerHTML =
+    '½ × d₁ × d₂<br>= ½ × ' + d1 + ' × ' + d2 + '<br>= <strong>' + area + ' sq. units</strong>';
+}
+
+let drag = null;
+function rhom_getXY(e) {
+  const r = cvs.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+function rhom_hitTest(x, y) {
+  if (Math.hypot(x - (cx + d1h), y - cy) < 18) return 'r';
+  if (Math.hypot(x - (cx - d1h), y - cy) < 18) return 'l';
+  if (Math.hypot(x - cx, y - (cy - d2h)) < 18) return 't';
+  if (Math.hypot(x - cx, y - (cy + d2h)) < 18) return 'b';
+  return null;
+}
+;
+;
+function rhom_move(e) {
+  if (!drag) return; e.preventDefault();
+  const p = rhom_getXY(e);
+  if (drag === 'r' || drag === 'l') d1h = Math.max(GS * 2, Math.min(rhom_snap(Math.abs(p.x - cx), GS), W * 0.42));
+  if (drag === 't' || drag === 'b') d2h = Math.max(GS, Math.min(rhom_snap(Math.abs(p.y - cy), GS), H * 0.42));
+  rhom_draw();
+}
+window.addEventListener('mousemove', rhom_move);
+window.addEventListener('touchmove', rhom_move, { passive: false });
+window.addEventListener('mouseup', () => drag = null);
+window.addEventListener('touchend', () => drag = null);
+
+window.rhom_init = rhom_init;
+})();
+
+// ══ TRAP ══
+(function() {
+const PR = Math.min(window.devicePixelRatio || 1, 2);
+const GS = 20;
+let cvs;
+let W, H, a, b, htPx, ox, oy;
+
+function trap_init() {
+  cvs = document.getElementById('trap-cvs');
+  if (!cvs._attached) {
+    cvs._attached = true;
+    cvs.addEventListener('mousedown', e => { const p = trap_getXY(e); drag = trap_hitTest(p.x, p.y); })
+    cvs.addEventListener('touchstart', e => { e.preventDefault(); const p = trap_getXY(e); drag = trap_hitTest(p.x, p.y); }, { passive: false })
+  }
+  W = cvs.parentElement.clientWidth;
+  H = Math.min(420, Math.round(W * 0.7));
+  cvs.width = W * PR; cvs.height = H * PR;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  ox = W * 0.12; oy = H * 0.82;
+  a = Math.round(W * 0.56 / GS) * GS;
+  b = Math.round(W * 0.32 / GS) * GS;
+  htPx = Math.round(H * 0.46 / GS) * GS;
+  trap_draw();
+}
+
+function trap_snap(v, g) { return Math.round(v / g) * g; }
+function trap_fmt(v) { return parseFloat(v.toFixed(1)); }
+
+function trap_drawGrid(ctx) {
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.5;
+  for (let x = 0; x < W; x += GS) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += GS * 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += GS * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+
+function trap_handle(ctx, x, y, col) {
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = col + '33'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function trap_pts() {
+  const offset = (a - b) / 2;
+  return {
+    BL: { x: ox, y: oy },
+    BR: { x: ox + a, y: oy },
+    TL: { x: ox + offset, y: oy - htPx },
+    TR: { x: ox + offset + b, y: oy - htPx }
+  };
+}
+
+function trap_draw() {
+  const ctx = cvs.getContext('2d');
+  ctx.resetTransform(); ctx.scale(PR, PR);
+  ctx.fillStyle = '#1a1714'; ctx.fillRect(0, 0, W, H);
+  trap_drawGrid(ctx);
+
+  const { BL, BR, TL, TR } = trap_pts();
+  const mx = (BL.x + BR.x) / 2;
+
+  ctx.beginPath(); ctx.moveTo(BL.x, BL.y); ctx.lineTo(BR.x, BR.y); ctx.lineTo(TR.x, TR.y); ctx.lineTo(TL.x, TL.y); ctx.closePath();
+  ctx.fillStyle = 'rgba(184,48,32,0.18)'; ctx.fill();
+  ctx.strokeStyle = '#e05040'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  // Height line
+  ctx.save(); ctx.strokeStyle = 'rgba(220,160,60,0.75)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
+  ctx.beginPath(); ctx.moveTo(mx, oy); ctx.lineTo(mx, oy - htPx); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  const s = 8;
+  ctx.strokeStyle = 'rgba(220,160,60,0.6)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(mx + s, oy); ctx.lineTo(mx + s, oy - s); ctx.lineTo(mx, oy - s); ctx.stroke();
+
+  const aVal = trap_fmt(a / GS), bVal = trap_fmt(b / GS), hVal = trap_fmt(htPx / GS);
+  const area = trap_fmt((aVal + bVal) * hVal / 2);
+
+  ctx.font = `600 ${Math.max(10, GS * 0.58)}px 'DM Mono',monospace`;
+  ctx.fillStyle = '#e05040'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('a = ' + aVal + ' u', (BL.x + BR.x) / 2, oy + 8);
+  ctx.fillStyle = '#6ea3e8'; ctx.textBaseline = 'bottom';
+  ctx.fillText('b = ' + bVal + ' u', (TL.x + TR.x) / 2, oy - htPx - 6);
+  ctx.fillStyle = '#dca03c'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('h = ' + hVal + ' u', mx + 12, (oy + oy - htPx) / 2);
+
+  trap_handle(ctx, BR.x, BR.y, '#b83020');
+  trap_handle(ctx, TR.x, TR.y, '#1650a8');
+  trap_handle(ctx, mx, TL.y, '#c08030');
+
+  document.getElementById('trap-s-a').textContent = aVal + ' u';
+  document.getElementById('trap-s-b').textContent = bVal + ' u';
+  document.getElementById('trap-s-h').textContent = hVal + ' u';
+  document.getElementById('trap-s-area').textContent = area + ' u²';
+  document.getElementById('trap-f-live').textContent = '= ½×(' + aVal + '+' + bVal + ')×' + hVal + ' = ' + area + ' sq. units';
+  document.getElementById('trap-steps').innerHTML =
+    '½ × (a+b) × h<br>= ½ × (' + aVal + '+' + bVal + ') × ' + hVal +
+    '<br>= ½ × ' + trap_fmt(+aVal + +bVal) + ' × ' + hVal + '<br>= <strong>' + area + ' sq. units</strong>';
+}
+
+let drag = null;
+function trap_getXY(e) {
+  const r = cvs.getBoundingClientRect(); const src = e.touches ? e.touches[0] : e;
+  return { x: src.clientX - r.left, y: src.clientY - r.top };
+}
+function trap_hitTest(x, y) {
+  const { BL, BR, TL, TR } = trap_pts(); const mx = (BL.x + BR.x) / 2;
+  if (Math.hypot(x - BR.x, y - BR.y) < 18) return 'a';
+  if (Math.hypot(x - TR.x, y - TR.y) < 18) return 'b';
+  if (Math.hypot(x - mx, y - TL.y) < 18) return 'ht';
+  return null;
+}
+;
+;
+function trap_move(e) {
+  if (!drag) return; e.preventDefault();
+  const p = trap_getXY(e);
+  if (drag === 'a') a = Math.max(b + GS * 2, Math.min(trap_snap(p.x - ox, GS), W - ox - 20));
+  if (drag === 'b') {
+    const { TL } = trap_pts();
+    const newB = Math.max(GS * 2, Math.min(trap_snap(p.x - TL.x + (a - b) / 2, GS), a - GS));
+    b = newB;
+  }
+  if (drag === 'ht') htPx = Math.max(GS, Math.min(trap_snap(oy - p.y, GS), oy - 20));
+  trap_draw();
+}
+window.addEventListener('mousemove', trap_move);
+window.addEventListener('touchmove', trap_move, { passive: false });
+window.addEventListener('mouseup', () => drag = null);
+window.addEventListener('touchend', () => drag = null);
+
+window.trap_init = trap_init;
+})();
+
+// ══ POLY ══
+(function() {
+const PR = Math.min(window.devicePixelRatio || 1, 2);
+const GS = 20;
+let cvs;
 let W, H, cx, cy, r = 100, n = 6;
 
 const triColors = [
@@ -108,28 +1040,43 @@ const triColors = [
   'rgba(192,128,48,0.16)', 'rgba(184,48,32,0.12)'
 ];
 
-function init() {
+function poly_init() {
+  cvs = document.getElementById('poly-cvs');
+  if (!cvs._attached) {
+    cvs._attached = true;
+    cvs.addEventListener('mousedown', e => {
+  const p = poly_getXY(e);
+  const d = Math.hypot(p.x - cx, p.y - cy);
+  if (d > r * 0.3 && d < r * 1.3) drag = true;
+})
+    cvs.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const p = poly_getXY(e);
+  const d = Math.hypot(p.x - cx, p.y - cy);
+  if (d > r * 0.3 && d < r * 1.3) drag = true;
+}, { passive: false })
+  }
   W = cvs.parentElement.clientWidth;
   H = Math.min(420, Math.round(W * 0.7));
   cvs.width = W * PR; cvs.height = H * PR;
   cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
   cx = W / 2; cy = H / 2;
   r = Math.min(W, H) * 0.36;
-  draw();
+  poly_draw();
 }
 
-function snap(v, g) { return Math.round(v / g) * g; }
-function fmt(v) { return parseFloat(v.toFixed(2)); }
-function fmt1(v) { return parseFloat(v.toFixed(1)); }
+function poly_snap(v, g) { return Math.round(v / g) * g; }
+function poly_fmt(v) { return parseFloat(v.toFixed(2)); }
+function poly_fmt1(v) { return parseFloat(v.toFixed(1)); }
 
-function verts() {
+function poly_verts() {
   return Array.from({ length: n }, (_, i) => {
     const a = -Math.PI / 2 + i * (Math.PI * 2 / n);
     return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
   });
 }
 
-function drawGrid(ctx) {
+function poly_drawGrid(ctx) {
   ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.5;
   for (let x = 0; x < W; x += GS) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 0; y < H; y += GS) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
@@ -138,19 +1085,19 @@ function drawGrid(ctx) {
   for (let y = 0; y < H; y += GS * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 }
 
-function handle(ctx, x, y, col) {
+function poly_handle(ctx, x, y, col) {
   ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fillStyle = col + '33'; ctx.fill();
   ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
 }
 
-function draw() {
+function poly_draw() {
   const ctx = cvs.getContext('2d');
   ctx.resetTransform(); ctx.scale(PR, PR);
   ctx.fillStyle = '#1a1714'; ctx.fillRect(0, 0, W, H);
-  drawGrid(ctx);
+  poly_drawGrid(ctx);
 
-  const vs = verts();
+  const vs = poly_verts();
   const apothem = r * Math.cos(Math.PI / n);
   const sideLen = 2 * r * Math.sin(Math.PI / n);
 
@@ -179,60 +1126,74 @@ function draw() {
   ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fill();
 
   // Handles on vertices
-  vs.forEach(v => handle(ctx, v.x, v.y, '#1650a8'));
+  vs.forEach(v => poly_handle(ctx, v.x, v.y, '#1650a8'));
 
-  const perim = fmt1(n * sideLen / GS);
-  const ap = fmt1(apothem / GS);
-  const sl = fmt1(sideLen / GS);
-  const area = fmt1(n * sideLen / GS * apothem / GS / 2);
+  const perim = poly_fmt1(n * sideLen / GS);
+  const ap = poly_fmt1(apothem / GS);
+  const sl = poly_fmt1(sideLen / GS);
+  const area = poly_fmt1(n * sideLen / GS * apothem / GS / 2);
 
-  document.getElementById('s-n').textContent = n;
-  document.getElementById('s-side').textContent = sl + ' u';
-  document.getElementById('s-ap').textContent = ap + ' u';
-  document.getElementById('s-area').textContent = area + ' u²';
-  document.getElementById('f-live').textContent = '= ½ × ' + perim + ' × ' + ap + ' = ' + area + ' sq. units';
-  document.getElementById('steps').innerHTML =
+  document.getElementById('poly-s-n').textContent = n;
+  document.getElementById('poly-s-side').textContent = sl + ' u';
+  document.getElementById('poly-s-ap').textContent = ap + ' u';
+  document.getElementById('poly-s-area').textContent = area + ' u²';
+  document.getElementById('poly-f-live').textContent = '= ½ × ' + perim + ' × ' + ap + ' = ' + area + ' sq. units';
+  document.getElementById('poly-steps').innerHTML =
     'Perimeter = ' + n + '×' + sl + ' = ' + perim + ' u<br>' +
     'Apothem = ' + ap + ' u<br>' +
     '½ × ' + perim + ' × ' + ap + '<br>= <strong>' + area + ' sq. units</strong>';
 }
 
 // Side buttons
-document.getElementById('side-btns').addEventListener('click', e => {
+document.getElementById('poly-side-btns').addEventListener('click', e => {
   const btn = e.target.closest('[data-n]'); if (!btn) return;
   n = +btn.dataset.n;
-  document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b === btn));
-  draw();
+  document.getElementById('poly-side-btns').querySelectorAll('.poly-side-btn').forEach(b => b.classList.toggle('active', b === btn));
+  poly_draw();
 });
 
 let drag = false;
-function getXY(e) {
+function poly_getXY(e) {
   const rec = cvs.getBoundingClientRect(); const src = e.touches ? e.touches[0] : e;
   return { x: src.clientX - rec.left, y: src.clientY - rec.top };
 }
-cvs.addEventListener('mousedown', e => {
-  const p = getXY(e);
-  const d = Math.hypot(p.x - cx, p.y - cy);
-  if (d > r * 0.3 && d < r * 1.3) drag = true;
-});
-cvs.addEventListener('touchstart', e => {
-  e.preventDefault();
-  const p = getXY(e);
-  const d = Math.hypot(p.x - cx, p.y - cy);
-  if (d > r * 0.3 && d < r * 1.3) drag = true;
-}, { passive: false });
-function move(e) {
+;
+;
+function poly_move(e) {
   if (!drag) return; e.preventDefault();
-  const p = getXY(e);
+  const p = poly_getXY(e);
   r = Math.max(30, Math.min(Math.hypot(p.x - cx, p.y - cy), Math.min(W, H) * 0.46));
-  draw();
+  poly_draw();
 }
-window.addEventListener('mousemove', move);
-window.addEventListener('touchmove', move, { passive: false });
+window.addEventListener('mousemove', poly_move);
+window.addEventListener('touchmove', poly_move, { passive: false });
 window.addEventListener('mouseup', () => drag = false);
 window.addEventListener('touchend', () => drag = false);
-window.addEventListener('resize', init);
-init();
+
+window.poly_init = poly_init;
+})();
+
+
+
+const INIT_FNS = {
+  'rect': rect_init, 'tri': tri_init, 'para': para_init, 'rhom': rhom_init,
+  'trap': trap_init, 'poly': poly_init
+};
+let activeTab = 'rect';
+function switchTab(tabId) {
+  document.querySelectorAll('.shape-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+  const panel = document.getElementById('panel-' + tabId);
+  panel.style.display = 'block';
+  document.documentElement.style.setProperty('--active-acc', panel.dataset.accent);
+  if (INIT_FNS[tabId]) INIT_FNS[tabId]();
+  activeTab = tabId;
+}
+document.querySelectorAll('.shape-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+window.addEventListener('resize', () => { if (INIT_FNS[activeTab]) INIT_FNS[activeTab](); });
+switchTab('rect');
 </script>
 </body>
 </html>
